@@ -1,0 +1,49 @@
+name: Quality Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    name: Paired Evaluation Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Boot environment via Docker Compose
+        run: |
+          cp .env.example .env
+          docker compose up -d --build --wait
+          curl -fsS http://localhost:8000/health
+
+      - name: Run paired quality gate against v1-baseline
+        run: |
+          python3 -m evals.gate
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report
+          path: evals/reports/latest.json
+          if-no-files-found: ignore
+
+      - name: Dump Docker Compose logs on failure
+        if: failure()
+        run: |
+          docker compose ps
+          docker compose logs --no-color --tail=200
+
+      - name: Tear down environment
+        if: always()
+        run: |
+          docker compose down -v
