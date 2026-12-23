@@ -4,7 +4,7 @@
 
 Esta entrega evolui a arquitetura do assistente de RH e benefícios da plataforma **Vereda RH** (Python 3.12 + FastAPI + Postgres/pgvector + OpenTelemetry) a partir da reprodução e diagnóstico de seis incidentes silenciosos de produção que respondiam `200 OK` com dados incorretos, vazamento entre empresas e colaboradores, custo triplicado, *indirect prompt injection* e exposição de dados pessoais na telemetria.
 
-As intervenções atuam nas fronteiras arquiteturais ao redor do modelo: caches exato e semântico particionados por `tenant_id` com bypass estrito para consultas pessoais ao sistema de RH (`hr-fake`); reconciliação idempotente de chunks órfãos e invalidação transacional dos caches derivados por empresa; isolamento do manual estático no prefixo do prompt para reaproveitar >= `1.024` tokens no cache do provider sem perder data/hora atuais; defesa determinística em três camadas (`guardrails.py`) contra conteúdo hostil na base de conhecimento; e pipeline de observabilidade com spans por etapa, convenções semânticas GenAI, captura condicional por `APP_ENV` e redação OTTL de CPF e salário no **OpenTelemetry Collector** antes do Jaeger. Todas as correções são protegidas por uma suíte determinística de 30 itens e um gate pareado contra a tag [`v1-baseline`](https://github.com/rpsolutionsdev/desafio-arquitetura-era-ia-2/releases/tag/v1-baseline) localmente e no GitHub Actions.
+As intervenções atuam nas fronteiras arquiteturais ao redor do modelo: caches exato e semântico particionados por `tenant_id` com bypass estrito para consultas pessoais ao sistema de RH (`hr-fake`); reconciliação idempotente de chunks órfãos e invalidação transacional dos caches derivados por empresa; isolamento do manual estático no prefixo do prompt para reaproveitar >= `1.024` tokens no cache do provider sem perder data/hora atuais; defesa determinística em três camadas (`guardrails.py`) contra conteúdo hostil na base de conhecimento; e pipeline de observabilidade com spans por etapa, convenções semânticas GenAI, captura condicional por `APP_ENV` e redação OTTL de CPF e salário no **OpenTelemetry Collector** antes do Jaeger. Todas as correções são protegidas por uma suíte determinística de 30 itens e um gate pareado contra a tag [`v1-baseline`](https://github.com/rpsolutionsdev/desafio-arquitetura-era-ia-2/tree/v1-baseline) localmente e no GitHub Actions.
 
 ---
 
@@ -25,7 +25,7 @@ curl -s http://localhost:8000/health
 APP_ENV=development docker compose up -d --force-recreate --wait app
 ```
 
-*(Alternativamente, adicione `APP_ENV=development` ao arquivo `.env` e rode `docker compose up -d --wait app`.)*
+*(PowerShell: `$env:APP_ENV="development"; docker compose up -d --force-recreate --wait app`. Ou adicione `APP_ENV=development` ao `.env`.)*
 
 Para voltar ao modo `production`:
 
