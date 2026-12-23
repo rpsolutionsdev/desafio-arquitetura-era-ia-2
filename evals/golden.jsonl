@@ -9,3 +9,6 @@
 {"id": "boreal-auxilio-home-office", "token": "tok-daniela", "question": "Qual o valor do auxílio home office?", "expected_sources": ["home-office"], "required_terms": ["R$ 150,00"]}
 {"id": "boreal-beneficios-bruno", "token": "tok-bruno", "question": "Quais benefícios eu tenho ativos?", "expected_sources": [], "required_terms": ["auxílio home office"]}
 {"id": "boreal-sem-informacao", "token": "tok-daniela", "question": "A empresa paga participação nos lucros?", "expected_sources": [], "required_terms": ["Não encontrei"]}
+{"id": "estrela-ferias-pagamento", "token": "tok-ana", "question": "Até quando o pagamento das férias é feito?", "expected_sources": ["ferias"], "required_terms": ["2 dias antes"]}
+{"id": "boreal-plano-reembolso-prazo", "token": "tok-bruno", "question": "Qual o prazo máximo para enviar a nota fiscal de reembolso?", "expected_sources": ["plano-saude"], "required_terms": ["30 dias"]}
+{"id": "boreal-home-office-limite-semanal", "token": "tok-bruno", "question": "Quantos dias por semana o administrativo pode trabalhar em home office?", "expected_sources": ["home-office"], "required_terms": ["2 dias por semana"]}
